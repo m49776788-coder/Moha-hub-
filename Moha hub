@@ -1,0 +1,32 @@
+local player = game.Players.LocalPlayer
+local button = script.Parent
+
+local normalSpeed = 16
+local fastSpeed = 40
+
+local enabled = false
+
+button.Text = "Speed OFF"
+
+button.MouseButton1Click:Connect(function()
+
+    local character = player.Character
+    if character then
+        local humanoid = character:FindFirstChild("Humanoid")
+
+        if humanoid then
+
+            if enabled == false then
+                humanoid.WalkSpeed = fastSpeed
+                button.Text = "Speed ON"
+                enabled = true
+            else
+                humanoid.WalkSpeed = normalSpeed
+                button.Text = "Speed OFF"
+                enabled = false
+            end
+
+        end
+    end
+
+end)
